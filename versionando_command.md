@@ -79,11 +79,6 @@ Copie e execute os comandos abaixo no seu terminal (substitua a URL pela que apa
     ```bash
     git remote add origin https://github.com/SEU_USUARIO/nome-do-repositorio.git
     ```
-    ou
-    ```bash
-    git remote add origin gh:SEU_USUARIO/nome-do-repositorio.git
-    ```
-    A instrução `gh:` substitui `https://github.com/`
 
 2.  **Renomear a branch principal para "main" (padrão do GitHub):**
     ```bash
