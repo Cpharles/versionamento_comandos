@@ -99,6 +99,39 @@ Pronto! Se você atualizar a página do GitHub, seus arquivos estarão lá.
 
 ---
 
+## Voltando Etapas (Stage)
+
+**1. Após o Commit**
+Algo muito comum de ocorrer é após fazer o commit dos arquivos (antes de fazer o `push` para o repo) você percebe que esqueceu de adicionar algum arquivo ou commitou algum arquivo que não deveria ter sido commitado.
+Nestes casos você pode voltar as etapas do stage usando o comando:
+
+```bash
+git reset HEAD <nome_do_arquivo>
+```
+> Retira o arquivo da fila de commit, ou seja, cancela a ação do comando add
+
+Se você quiser remover todos os arquivos do stage, use:
+```bash
+git reset HEAD .
+```
+
+Se você já fez o commit, mas ainda não enviou para o GitHub (`push`), e percebeu que errou (esqueci um arquivo, commitou errado, etc.), você pode **desfazer o commit** (voltando apenas para a etapa do `add`).
+
+Neste cenário, o comando é:
+```bash
+git reset --soft HEAD~1
+```
+* `--soft`: Mantém as alterações nos arquivos (você não perde o trabalho).
+* `HEAD~1`: Refere-se ao último commit (movendo o ponteiro "para trás" em um passo).
+
+**O que acontece depois:**
+1.  Seus arquivos voltam para o estado "pronto para adicionar".
+2.  Você pode rodar `git add .` novamente (para incluir o que faltou).
+3.  E então, faz um novo `git commit` com a mensagem correta.
+4.  Finalmente, `git push`.
+
+---
+
 ## Atualizações do Versionamento para o repositório no GitHub
 
 Após o primeiro commit e o envio inicial para o GitHub, o seu fluxo de trabalho diário fica muito mais simples. Você não precisa mais usar `git init` nem configurar o `remote`. 
