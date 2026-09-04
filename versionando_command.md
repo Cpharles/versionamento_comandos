@@ -159,6 +159,7 @@ git pull
 No seu fluxo diário, você vai gerar arquivos que **não** devem ir para o GitHub (como pastas `node_modules`, `__pycache__`, senhas em arquivos `.env`, ou builds de compilação). 
 
 Para evitar enviar lixo ou dados sensíveis, crie um arquivo chamado `.gitignore` na raiz do seu projeto e coloque o nome das pastas/arquivos que o Git deve ignorar. O Git vai simplesmente fingir que eles não existem!
+
 ---
 
 ### Autenticação (O "Pulo do Gato")
