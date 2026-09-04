@@ -16,7 +16,7 @@ Antes de começar, o Git precisa saber quem você é para registrar as alteraç�
 git config --global user.name "Seu Nome"
 git config --global user.email "seu_email@exemplo.com"
 ```
-*(Use o mesmo e-mail da sua conta do GitHub).*
+> *(Use o mesmo e-mail da sua conta do GitHub).*
 
 ### Passo 2: Iniciar o Git na sua pasta do projeto
 Navegue até a pasta onde estão os arquivos do seu projeto usando o comando `cd`:
@@ -30,7 +30,7 @@ Agora, inicialize o repositório Git:
 ```bash
 git init
 ```
-*Isso cria uma pasta oculta `.git` que contém todo o histórico do seu projeto.*
+> *Isso cria uma pasta oculta `.git` que contém todo o histórico do seu projeto.*
 
 ### Passo 3: Verifica o status dos arquivos no seu projeto
 O git status é uma das etapas mais importantes, mostra seus arquivos de código que será enviado para o repositório.
@@ -45,11 +45,16 @@ Agora vamos dizer ao Git para monitorar seus arquivos e salvar a primeira "foto"
     ```bash
     git add .
     ```
-    *(O ponto `.` significa "todos os arquivos". Se quiser adicionar apenas um arquivo específico, use `git add nome_do_arquivo`).*
+    > *(O ponto `.` significa "todos os arquivos".
+    > Se quiser adicionar apenas um arquivo específico, use `git add nome_do_arquivo`).*
 
 2.  **Criar o Commit (Salvar a versão com uma mensagem):**
     ```bash
     git commit -m "Primeiro commit - Estrutura inicial do projeto"
+    ```
+3. **Vamos verificar se os conectores da URL são as mesmas**
+    ```bash
+    `git remote -v`
     ```
 
 ### Passo 5: Criar o Repositório no GitHub
