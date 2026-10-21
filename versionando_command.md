@@ -16,7 +16,8 @@ Antes de começar, o Git precisa saber quem você é para registrar as alteraç�
 git config --global user.name "Seu Nome"
 git config --global user.email "seu_email@exemplo.com"
 ```
-> *(Use o mesmo e-mail da sua conta do GitHub).*
+> [!NOTE] *(Use o mesmo e-mail da sua conta do GitHub).*
+> Este procedimento é executado apenas uma vez.
 
 ### Passo 2: Iniciar o Git na sua pasta do projeto
 Navegue até a pasta onde estão os arquivos do seu projeto usando o comando `cd`:
@@ -56,6 +57,7 @@ Agora vamos dizer ao Git para monitorar seus arquivos e salvar a primeira "foto"
     ```bash
     `git remote -v`
     ```
+    > [!NOTE] Se não retornar nada no terminal, significa que o nosso projeto ainda não esta conectado ao nosso repositório.
 
 ### Passo 5: Criar o Repositório no GitHub
 Agora vamos preparar o "lugar" na nuvem para receber seus arquivos.
