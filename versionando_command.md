@@ -2,6 +2,11 @@
 
 Aqui está um guia passo a passo, do zero, para iniciar o versionamento do seu projeto local e enviá-lo para o GitHub.
 
+Para efetuar a instalação [Git](https://git-scm.com/)
+
+> [!NOTE]
+> [Git Cheat Sheet](https://git-scm.com/cheat-sheet)
+
 ### Pré-requisitos
 1.  **Git instalado** no seu computador.
 2.  Uma **conta no GitHub**.
@@ -101,39 +106,6 @@ Pronto! Se você atualizar a página do GitHub, seus arquivos estarão lá.
 
 ---
 
-## Voltando Etapas (Stage)
-
-**1. Após o Commit**
-Algo muito comum de ocorrer é após fazer o commit dos arquivos (antes de fazer o `push` para o repo) você percebe que esqueceu de adicionar algum arquivo ou commitou algum arquivo que não deveria ter sido commitado.
-Nestes casos você pode voltar as etapas do stage usando o comando:
-
-```bash
-git reset HEAD <nome_do_arquivo>
-```
-> Retira o arquivo da fila de commit, ou seja, cancela a ação do comando add
-
-Se você quiser remover todos os arquivos do stage, use:
-```bash
-git reset HEAD .
-```
-
-Se você já fez o commit, mas ainda não enviou para o GitHub (`push`), e percebeu que errou (esqueci um arquivo, commitou errado, etc.), você pode **desfazer o commit** (voltando apenas para a etapa do `add`).
-
-Neste cenário, o comando é:
-```bash
-git reset --soft HEAD~1
-```
-* `--soft`: Mantém as alterações nos arquivos (você não perde o trabalho).
-* `HEAD~1`: Refere-se ao último commit (movendo o ponteiro "para trás" em um passo).
-
-**O que acontece depois:**
-1.  Seus arquivos voltam para o estado "pronto para adicionar".
-2.  Você pode rodar `git add .` novamente (para incluir o que faltou).
-3.  E então, faz um novo `git commit` com a mensagem correta.
-4.  Finalmente, `git push`.
-
----
-
 ## Atualizações do Versionamento para o repositório no GitHub
 
 Após o primeiro commit e o envio inicial para o GitHub, o seu fluxo de trabalho diário fica muito mais simples. Você não precisa mais usar `git init` nem configurar o `remote`. 
@@ -183,6 +155,75 @@ Sempre que terminar uma tarefa no código, a sequência é:
 2. `git add .` *(Preparar as mudanças)*
 3. `git commit -m "mensagem"` *(Salvar as mudanças localmente)*
 4. `git push` *(Enviar para o GitHub)*
+
+---
+
+## Retirando uma pasta/documento do controle de versionamento
+
+Aqui estão os passos para remover uma pasta do versionamento e adicioná-la ao `.gitignore`:
+
+**1. Adicione o nome da pasta ao arquivo `.gitignore`:**
+```bash
+echo "nome_da_pasta/" >> .gitignore
+```
+
+**2. Remova a pasta do índice do Git (mantendo os arquivos locais):**
+```bash
+git rm -r --cached nome_da_pasta
+```
+
+**3. Commit as mudanças:**
+```bash
+git add .gitignore
+git commit -m "Remove nome_da_pasta do versionamento"
+```
+
+**4. Push para o repositório remoto (se aplicável):**
+```bash
+git push
+```
+
+---
+
+**Explicação rápida:**
+- `--cached` remove apenas do controle de versão, mantendo os arquivos no disco
+- A barra `/` no `.gitignore` indica que é uma pasta
+- Os arquivos continuam existindo localmente, mas não serão mais rastreados pelo Git
+
+Qual é o nome da pasta que você deseja remover?
+
+---
+
+## Voltando Etapas (Stage)
+
+**1. Após o Commit**
+Algo muito comum de ocorrer é após fazer o commit dos arquivos (antes de fazer o `push` para o repo) você percebe que esqueceu de adicionar algum arquivo ou commitou algum arquivo que não deveria ter sido commitado.
+Nestes casos você pode voltar as etapas do stage usando o comando:
+
+```bash
+git reset HEAD <nome_do_arquivo>
+```
+> Retira o arquivo da fila de commit, ou seja, cancela a ação do comando add
+
+Se você quiser remover todos os arquivos do stage, use:
+```bash
+git reset HEAD .
+```
+
+Se você já fez o commit, mas ainda não enviou para o GitHub (`push`), e percebeu que errou (esqueci um arquivo, commitou errado, etc.), você pode **desfazer o commit** (voltando apenas para a etapa do `add`).
+
+Neste cenário, o comando é:
+```bash
+git reset --soft HEAD~1
+```
+* `--soft`: Mantém as alterações nos arquivos (você não perde o trabalho).
+* `HEAD~1`: Refere-se ao último commit (movendo o ponteiro "para trás" em um passo).
+
+**O que acontece depois:**
+1.  Seus arquivos voltam para o estado "pronto para adicionar".
+2.  Você pode rodar `git add .` novamente (para incluir o que faltou).
+3.  E então, faz um novo `git commit` com a mensagem correta.
+4.  Finalmente, `git push`.
 
 ---
 
